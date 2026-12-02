@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   DEFAULT_SPREAD_IDS,
@@ -13,7 +15,7 @@ import {
 } from './data/tarotData';
 import { TarotFlipCard3D } from './components/TarotCardArtwork';
 import { AiInterpretationData, AiOracleModal } from './components/AiOracleModal';
-import { DetailedResultView } from './components/DetailedResultView';
+import { AiReadingError, AiReadingPending, DetailedResultView } from './components/DetailedResultView';
 import { CardEncyclopediaView } from './components/CardEncyclopediaView';
 import { JournalView } from './components/JournalView';
 import { GuideView } from './components/GuideView';
@@ -64,14 +66,11 @@ export default function App() {
   const [isOracleOpen, setIsOracleOpen] = useState(false);
   const [aiInterpretation, setAiInterpretation] = useState<AiInterpretationData | null>(null);
   const [isAutoInterpreting, setIsAutoInterpreting] = useState(false);
-  const [journalEntries, setJournalEntries] = useState<SavedReading[]>(() => {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      return raw ? (JSON.parse(raw) as SavedReading[]) : [];
-    } catch {
-      return [];
-    }
-  });
+  const [interpretError, setInterpretError] = useState<string | null>(null);
+  const interpretRequestId = useRef(0);
+  const interpretingRef = useRef(false);
+  const [journalEntries, setJournalEntries] = useState<SavedReading[]>([]);
+  const [journalReady, setJournalReady] = useState(false);
 
   // Toast Notification
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -79,11 +78,22 @@ export default function App() {
 
   useEffect(() => {
     try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) setJournalEntries(JSON.parse(raw) as SavedReading[]);
+    } catch {
+      // ignore unreadable journal data
+    }
+    setJournalReady(true);
+  }, []);
+
+  useEffect(() => {
+    if (!journalReady) return;
+    try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(journalEntries));
     } catch {
       // ignore storage quota issues
     }
-  }, [journalEntries]);
+  }, [journalEntries, journalReady]);
 
   useEffect(() => {
     return () => {
@@ -118,9 +128,17 @@ export default function App() {
     showToast(next ? 'Đã bật âm thanh tần số 432 Hz thiền định' : 'Đã tắt âm thanh nền');
   }
 
+  function invalidateAiReading() {
+    interpretRequestId.current += 1;
+    interpretingRef.current = false;
+    setAiInterpretation(null);
+    setInterpretError(null);
+    setIsAutoInterpreting(false);
+  }
+
   function handleSelectTopic(topicId: TopicId) {
     setSelectedTopicId(topicId);
-    setAiInterpretation(null);
+    invalidateAiReading();
     mysticAudio.playFlipChime(1);
   }
 
@@ -140,7 +158,7 @@ export default function App() {
     setTimeout(() => {
       setSpreadIds([shuffled[0].id, shuffled[1].id, shuffled[2].id]);
       setFaceUpSlots([false, false, false]);
-      setAiInterpretation(null);
+      invalidateAiReading();
       setDeckRemaining(22);
       setIsShufflingDeck(false);
       setRitualStep('drawing');
@@ -189,7 +207,7 @@ export default function App() {
     setTimeout(() => {
       setSpreadIds([shuffled[0].id, shuffled[1].id, shuffled[2].id]);
       setFaceUpSlots([false, false, false]);
-      setAiInterpretation(null);
+      invalidateAiReading();
       setDeckRemaining(22);
       setIsShufflingDeck(false);
       setRitualStep('drawing');
@@ -202,7 +220,7 @@ export default function App() {
     const shuffled = shuffleMajorArcana();
     setSpreadIds([shuffled[0].id, shuffled[1].id, shuffled[2].id]);
     setFaceUpSlots([false, false, false]);
-    setAiInterpretation(null);
+    invalidateAiReading();
     setDeckRemaining(22);
     setUserQuestion('');
     setRitualStep('intention');
@@ -241,7 +259,7 @@ export default function App() {
         next[targetSlot] = true;
         return next;
       });
-      setAiInterpretation(null);
+      invalidateAiReading();
       setDeckRemaining((prev) => (prev > 15 ? prev - 1 : 22));
       triggerShimmer(targetSlot);
       showToast(
@@ -252,52 +270,77 @@ export default function App() {
     }, 340);
   }
 
-  // Step 2 -> Step 3: Reveal Interpretation after all 3 cards are flipped
+  function revealReadingSurface(isMobile: boolean) {
+    setRitualStep('reading');
+    if (isMobile) {
+      setShowDetailedResult(true);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    setTimeout(() => {
+      readingSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 120);
+  }
+
+  // Step 2 -> Step 3: AI writes the reading as soon as the button is pressed.
   async function handleUnlockReading(isMobile: boolean) {
     if (!allCardsRevealed) {
       showToast(`Hãy lật mở đủ 3 lá bài trước khi xem luận giải (${revealedCount}/3 lá).`);
       return;
     }
+    if (interpretingRef.current) return;
 
-    setRitualStep('reading');
-    if (isMobile) {
-      setShowDetailedResult(true);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    } else {
-      setTimeout(() => {
-        readingSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 100);
+    if (aiInterpretation) {
+      revealReadingSurface(isMobile);
+      return;
     }
 
-    // If user typed a specific question and we haven't fetched AI interpretation yet, try enriching silently if key exists
-    if (userQuestion.trim() && !aiInterpretation && !isAutoInterpreting) {
-      setIsAutoInterpreting(true);
-      try {
-        const res = await fetch('/api/oracle/interpret', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            topic: currentTopic.fullTitle,
-            question: userQuestion.trim(),
-            cards: spreadCards.map((card, idx) => ({
-              position: idx === 0 ? 'Quá Khứ' : idx === 1 ? 'Hiện Tại' : 'Tương Lai',
-              name: card.name,
-              roman: card.roman,
-              viName: card.viName,
-              keywords: card.keywords,
-              element: card.element,
-            })),
-          }),
-        });
-        if (res.ok) {
-          const data = (await res.json()) as { interpretation?: AiInterpretationData };
-          if (data.interpretation) {
-            setAiInterpretation(data.interpretation);
-          }
-        }
-      } catch {
-        // Keep base topic-specific interpretation if AI Oracle is unavailable
-      } finally {
+    const requestId = interpretRequestId.current + 1;
+    interpretRequestId.current = requestId;
+    interpretingRef.current = true;
+    setInterpretError(null);
+    setIsAutoInterpreting(true);
+    revealReadingSurface(isMobile);
+
+    try {
+      const res = await fetch('/api/oracle/interpret', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          topic: currentTopic.fullTitle,
+          question: userQuestion.trim() || undefined,
+          cards: spreadCards.map((card, idx) => ({
+            position: idx === 0 ? 'Quá Khứ' : idx === 1 ? 'Hiện Tại' : 'Tương Lai',
+            name: card.name,
+            roman: card.roman,
+            viName: card.viName,
+            keywords: card.keywords,
+            element: card.element,
+          })),
+        }),
+      });
+      const data = (await res.json().catch(() => ({}))) as {
+        interpretation?: AiInterpretationData;
+        error?: string;
+      };
+      if (interpretRequestId.current !== requestId) return;
+      if (!res.ok || !data.interpretation) {
+        throw new Error(data.error ?? 'AI Oracle chưa trả về luận giải.');
+      }
+      setAiInterpretation(data.interpretation);
+      if (!isMobile) {
+        setTimeout(() => {
+          readingSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 80);
+      }
+    } catch (err) {
+      if (interpretRequestId.current !== requestId) return;
+      const message = err instanceof Error ? err.message : 'Không thể kết nối AI Oracle lúc này.';
+      setInterpretError(message);
+      showToast(message);
+    } finally {
+      if (interpretRequestId.current === requestId) {
+        interpretingRef.current = false;
         setIsAutoInterpreting(false);
       }
     }
@@ -578,7 +621,7 @@ export default function App() {
               setSpreadIds(entry.cardIds);
               setUserQuestion(entry.question ?? '');
               setFaceUpSlots([true, true, true]);
-              setAiInterpretation(null);
+              invalidateAiReading();
               setRitualStep('reading');
               setActiveNav('boc-bai-3-la');
               setShowDetailedResult(true);
@@ -616,6 +659,9 @@ export default function App() {
             cards={spreadCards}
             userQuestion={userQuestion.trim() || undefined}
             aiInterpretation={aiInterpretation}
+            isInterpreting={isAutoInterpreting}
+            interpretError={interpretError}
+            onRetryInterpret={() => void handleUnlockReading(true)}
             onBackToSpread={() => setShowDetailedResult(false)}
             onReshuffle={handleRestartNewReading}
             onSaveToJournal={handleSaveToJournal}
@@ -989,11 +1035,14 @@ export default function App() {
                   {allCardsRevealed ? (
                     <button
                       type="button"
+                      disabled={isAutoInterpreting}
                       onClick={() => void handleUnlockReading(true)}
-                      className="w-full h-14 rounded-full bg-gradient-to-r from-primary via-primary-container to-primary-fixed text-on-primary font-title-lg text-title-lg flex items-center justify-center gap-space-sm shadow-[0_0_28px_rgba(230,198,135,0.5)] hover:shadow-[0_0_36px_rgba(230,198,135,0.75)] active:scale-[0.98] transition-all px-4"
+                      className="w-full h-14 rounded-full bg-gradient-to-r from-primary via-primary-container to-primary-fixed text-on-primary font-title-lg text-title-lg flex items-center justify-center gap-space-sm shadow-[0_0_28px_rgba(230,198,135,0.5)] hover:shadow-[0_0_36px_rgba(230,198,135,0.75)] active:scale-[0.98] transition-all px-4 disabled:opacity-80"
                     >
-                      <span className="material-symbols-outlined text-[24px]">auto_stories</span>
-                      <span>Xem Luận Giải Chi Tiết</span>
+                      <span className={`material-symbols-outlined text-[24px] ${isAutoInterpreting ? 'animate-spin' : ''}`}>
+                        {isAutoInterpreting ? 'sync' : 'auto_stories'}
+                      </span>
+                      <span>{isAutoInterpreting ? 'AI Oracle đang luận giải...' : 'Xem Luận Giải Chi Tiết'}</span>
                     </button>
                   ) : (
                     <div className="w-full h-14 rounded-full bg-surface-container text-on-surface-variant border border-outline-variant/30 font-label-lg text-label-lg flex items-center justify-center gap-2 px-4">
@@ -1143,14 +1192,21 @@ export default function App() {
                       <div className="flex flex-wrap items-center justify-center gap-3">
                         <button
                           type="button"
+                          disabled={isAutoInterpreting}
                           onClick={() => void handleUnlockReading(false)}
-                          className="px-8 py-3.5 rounded-full bg-gradient-to-r from-primary via-primary-container to-primary-fixed text-on-primary font-title-lg text-title-lg flex items-center justify-center gap-2.5 shadow-[0_0_28px_rgba(230,198,135,0.5)] hover:shadow-[0_0_38px_rgba(230,198,135,0.75)] active:scale-[0.98] transition-all"
+                          className="px-8 py-3.5 rounded-full bg-gradient-to-r from-primary via-primary-container to-primary-fixed text-on-primary font-title-lg text-title-lg flex items-center justify-center gap-2.5 shadow-[0_0_28px_rgba(230,198,135,0.5)] hover:shadow-[0_0_38px_rgba(230,198,135,0.75)] active:scale-[0.98] transition-all disabled:opacity-80"
                         >
-                          <span className="material-symbols-outlined text-[22px]">auto_stories</span>
+                          <span className={`material-symbols-outlined text-[22px] ${isAutoInterpreting ? 'animate-spin' : ''}`}>
+                            {isAutoInterpreting ? 'sync' : 'auto_stories'}
+                          </span>
                           <span>
-                            {ritualStep === 'reading'
-                              ? 'Đang Hiển Thị Luận Giải Bên Dưới'
-                              : 'Xem Luận Giải Chi Tiết'}
+                            {isAutoInterpreting
+                              ? 'AI Oracle đang luận giải...'
+                              : ritualStep === 'reading' && aiInterpretation
+                                ? 'Đang Hiển Thị Luận Giải Bên Dưới'
+                                : interpretError
+                                  ? 'Thử Luận Giải AI Lại'
+                                  : 'Xem Luận Giải Chi Tiết'}
                           </span>
                         </button>
 
@@ -1270,7 +1326,7 @@ export default function App() {
                           {isAutoInterpreting && (
                             <span className="inline-flex items-center gap-1.5 text-xs text-tertiary ml-2">
                               <span className="material-symbols-outlined text-[15px] animate-spin">sync</span>
-                              Đang đồng bộ câu hỏi với AI Oracle...
+                              AI Oracle đang viết luận giải...
                             </span>
                           )}
                         </div>
@@ -1289,6 +1345,16 @@ export default function App() {
                         </div>
                       </div>
 
+                      {isAutoInterpreting && !aiInterpretation ? (
+                        <AiReadingPending />
+                      ) : (
+                      <>
+                      {interpretError && !aiInterpretation && (
+                        <AiReadingError
+                          message={interpretError}
+                          onRetry={() => void handleUnlockReading(false)}
+                        />
+                      )}
                       <div className="grid grid-cols-1 lg:grid-cols-3 gap-space-lg">
                         {/* Col 1: Past */}
                         <div className="bg-surface-container-low rounded-xl p-space-lg flex flex-col justify-between shadow-xl transition-all duration-300 hover:bg-surface-container">
@@ -1387,9 +1453,13 @@ export default function App() {
                           </div>
                         </div>
                       </div>
+                      </>
+                      )}
                     </section>
 
                     {/* SACRED ADVICE & SOUL LESSON BANNER */}
+                    {!(isAutoInterpreting && !aiInterpretation) && (
+                    <>
                     <section className="w-full bg-gradient-to-r from-surface-container-lowest via-surface-container-low to-surface-container-lowest p-space-xl rounded-xl shadow-xl flex flex-col lg:flex-row items-center justify-between gap-space-xl">
                       <div className="flex items-start gap-space-lg max-w-3xl">
                         <div className="w-14 h-14 rounded-full bg-primary/20 flex-shrink-0 flex items-center justify-center text-primary shadow-[0_0_20px_rgba(255,227,174,0.3)]">
@@ -1470,6 +1540,8 @@ export default function App() {
                         </button>
                       </div>
                     </section>
+                    </>
+                    )}
                   </>
                 )}
               </div>

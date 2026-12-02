@@ -3,11 +3,55 @@ import { TarotCard, TopicConfig } from '../data/tarotData';
 import { TarotCardArtwork } from './TarotCardArtwork';
 import { AiInterpretationData } from './AiOracleModal';
 
+export function AiReadingPending() {
+  return (
+    <div className="rounded-2xl border border-primary/30 bg-surface-container-low p-8 mb-space-xl flex flex-col items-center text-center gap-3 shadow-[0_0_28px_rgba(230,198,135,0.12)]">
+      <span className="material-symbols-outlined text-primary text-[36px] animate-spin">sync</span>
+      <h3 className="font-headline-md text-headline-md text-primary">AI Oracle đang luận giải</h3>
+      <p className="font-body-md text-body-md text-on-surface-variant max-w-md">
+        Ba lá bài, chủ đề và câu hỏi của bạn đang được viết thành một luận giải riêng. Hãy giữ trang này mở trong giây lát.
+      </p>
+    </div>
+  );
+}
+
+export function AiReadingError({
+  message,
+  onRetry,
+}: {
+  message: string;
+  onRetry?: () => void;
+}) {
+  return (
+    <div className="rounded-2xl border border-tertiary/40 bg-surface-container p-5 mb-space-md flex flex-col sm:flex-row sm:items-center gap-4">
+      <div className="flex-1 min-w-0">
+        <p className="font-title-lg text-title-lg text-tertiary">Chưa nhận được luận giải từ AI</p>
+        <p className="font-body-sm text-body-sm text-on-surface-variant mt-1">{message}</p>
+        <p className="font-body-sm text-body-sm text-on-surface-variant mt-1">
+          Ý nghĩa sẵn của từng lá vẫn ở bên dưới để bạn đọc tiếp.
+        </p>
+      </div>
+      {onRetry && (
+        <button
+          type="button"
+          onClick={onRetry}
+          className="shrink-0 px-4 py-2.5 rounded-full bg-primary text-on-primary font-label-lg text-label-lg"
+        >
+          Thử lại
+        </button>
+      )}
+    </div>
+  );
+}
+
 interface DetailedResultViewProps {
   topic: TopicConfig;
   cards: [TarotCard, TarotCard, TarotCard];
   userQuestion?: string;
   aiInterpretation: AiInterpretationData | null;
+  isInterpreting?: boolean;
+  interpretError?: string | null;
+  onRetryInterpret?: () => void;
   onBackToSpread: () => void;
   onReshuffle: () => void;
   onSaveToJournal: () => void;
@@ -22,6 +66,9 @@ export const DetailedResultView: React.FC<DetailedResultViewProps> = ({
   cards,
   userQuestion,
   aiInterpretation,
+  isInterpreting = false,
+  interpretError = null,
+  onRetryInterpret,
   onBackToSpread,
   onReshuffle,
   onSaveToJournal,
@@ -250,6 +297,14 @@ export const DetailedResultView: React.FC<DetailedResultViewProps> = ({
         </button>
       </div>
 
+      {isInterpreting && !aiInterpretation ? (
+        <AiReadingPending />
+      ) : (
+        <>
+          {interpretError && !aiInterpretation && (
+            <AiReadingError message={interpretError} onRetry={onRetryInterpret} />
+          )}
+
       {/* In-Depth Interpretations */}
       <div className="space-y-space-md mb-space-xl">
         {/* Interpretation 1: Past */}
@@ -411,6 +466,8 @@ export const DetailedResultView: React.FC<DetailedResultViewProps> = ({
           </div>
         </div>
       </div>
+        </>
+      )}
 
       {/* Social Sharing Suite */}
       <div className="rounded-2xl bg-surface-container-low border border-primary/20 p-4 sm:p-5 mb-space-lg shadow-lg relative overflow-hidden">
