@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="vi"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>
+@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}
+/* 3D Flip Styles */
+.perspective-1200 { perspective: 1200px; }
+.transform-style-3d { transform-style: preserve-3d; }
+.backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.rotate-y-180 { transform: rotateY(180deg); }
+.card-flip-inner {
+  transition: transform 0.85s cubic-bezier(0.34, 1.4, 0.64, 1), box-shadow 0.5s ease;
+}
+.card-flipped {
+  transform: rotateY(180deg);
+}
+@keyframes celestial-shimmer {
+  0% { opacity: 0; transform: scale(0.92); }
+  50% { opacity: 1; transform: scale(1.05); }
+  100% { opacity: 0; transform: scale(1.15); }
+}
+.shimmer-burst {
+  animation: celestial-shimmer 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes card-draw-float {
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  50% { transform: translateY(-40px) scale(1.15) rotate(0deg); opacity: 0.9; box-shadow: 0 0 30px #ffe3ae; }
+  100% { transform: translateY(-20px) scale(1); opacity: 1; }
+}
+.card-draw-anim {
+  animation: card-draw-float 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+</style><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "surface-container-low": "#1c192b", "secondary-container": "#432db2", "on-primary-fixed-variant": "#594311", "inverse-primary": "#735b27", "on-surface": "#e6dff8", "surface-bright": "#3a374a", "on-surface-variant": "#d0c5b5", "error": "#ffb4ab", "on-tertiary-fixed-variant": "#004f50", "surface-container-lowest": "#0f0c1d", "surface-container-high": "#2b283a", "secondary": "#c7bfff", "secondary-fixed": "#e5deff", "primary-fixed-dim": "#e2c384", "background": "#141122", "on-tertiary-container": "#005f5f", "on-tertiary-fixed": "#002020", "on-background": "#e6dff8", "on-primary-fixed": "#261a00", "on-error": "#690005", "tertiary-container": "#61dcdc", "on-primary-container": "#68511e", "surface-container-highest": "#363245", "outline-variant": "#4d463a", "on-secondary-container": "#b5abff", "surface-tint": "#e2c384", "on-tertiary": "#003737", "on-primary": "#402d00", "surface-dim": "#141122", "surface-variant": "#363245", "on-secondary": "#2b039c", "inverse-on-surface": "#322e41", "outline": "#998f81", "on-secondary-fixed": "#180065", "surface": "#141122", "on-error-container": "#ffdad6", "inverse-surface": "#e6dff8", "tertiary-fixed-dim": "#5dd9d9", "primary-container": "#e6c687", "surface-container": "#201d2f", "primary-fixed": "#ffdfa0", "tertiary-fixed": "#7cf5f5", "error-container": "#93000a", "tertiary": "#80f9f9", "secondary-fixed-dim": "#c7bfff", "primary": "#ffe3ae", "on-secondary-fixed-variant": "#432db2" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "margin": "1.25rem", "space-xl": "2.25rem", "space-xs": "0.25rem", "gutter-sm": "0.75rem", "space-sm": "0.5rem", "margin-sm": "1rem", "gutter": "1rem", "space-lg": "1.5rem", "space-md": "1rem" }, "fontFamily": { "body-lg": [ "Plus Jakarta Sans" ], "headline-xl-mobile": [ "Playfair Display" ], "body-sm": [ "Plus Jakarta Sans" ], "headline-xl": [ "Playfair Display" ], "label-lg": [ "Plus Jakarta Sans" ], "headline-lg": [ "Playfair Display" ], "headline-md": [ "Playfair Display" ], "label-md": [ "Plus Jakarta Sans" ], "title-lg": [ "Playfair Display" ], "body-md": [ "Plus Jakarta Sans" ] }, "fontSize": { "body-lg": [ "16px", { "lineHeight": "26px", "fontWeight": "400" } ], "headline-xl-mobile": [ "30px", { "lineHeight": "38px", "letterSpacing": "0.02em", "fontWeight": "600" } ], "body-sm": [ "12px", { "lineHeight": "18px", "fontWeight": "400" } ], "headline-xl": [ "38px", { "lineHeight": "46px", "letterSpacing": "0.02em", "fontWeight": "600" } ], "label-lg": [ "13px", { "lineHeight": "18px", "letterSpacing": "0.08em", "fontWeight": "600" } ], "headline-lg": [ "26px", { "lineHeight": "34px", "letterSpacing": "0.01em", "fontWeight": "500" } ], "headline-md": [ "20px", { "lineHeight": "28px", "fontWeight": "500" } ], "label-md": [ "11px", { "lineHeight": "16px", "letterSpacing": "0.12em", "fontWeight": "600" } ], "title-lg": [ "18px", { "lineHeight": "24px", "fontWeight": "600" } ], "body-md": [ "14px", { "lineHeight": "22px", "fontWeight": "400" } ] } } } };</script></head><body class="bg-surface font-body-md text-body-md text-on-surface min-h-screen selection:bg-primary selection:text-on-primary"><header class="fixed top-0 left-0 right-0 z-50 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-20 max-w-7xl mx-auto px-margin flex items-center justify-between"><div class="flex items-center gap-space-lg"><a class="group flex items-center gap-space-sm" data-path="boc-bai-3-la" href="#"><span class="material-symbols-outlined text-primary text-[28px] transition-transform group-hover:scale-105 duration-300">auto_awesome</span><span class="font-headline-md text-headline-md tracking-wider text-primary">Tarot Arcana</span></a><nav class="hidden xl:flex items-center gap-space-md ml-space-lg" data-active-classes="bg-surface-container text-primary rounded-lg"><a class="px-space-md py-space-sm font-label-lg text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-on-surface transition-colors duration-200" data-path="boc-bai-3-la" href="#">Bốc Bài 3 Lá</a><a class="px-space-md py-space-sm font-label-lg text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-on-surface transition-colors duration-200" data-path="tra-cuu-bai" href="#">Tra Cứu Bài</a><a class="px-space-md py-space-sm font-label-lg text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-on-surface transition-colors duration-200" data-path="nhat-ky-trai-bai" href="#">Nhật Ký Trải Bài</a><a class="px-space-md py-space-sm font-label-lg text-label-lg uppercase tracking-wider text-on-surface-variant hover:text-on-surface transition-colors duration-200" data-path="huong-dan-y-nghia" href="#">Hướng Dẫn Ý Nghĩa</a></nav></div><div class="flex items-center gap-space-md"><div class="flex items-center bg-surface-container-low/70 rounded-full p-space-xs"><button aria-label="Bật tắt âm thanh thiền định" class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-200" type="button"><span class="material-symbols-outlined text-[20px]">volume_up</span></button><button aria-label="Chọn chế độ trời sao" class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-200" type="button"><span class="material-symbols-outlined text-[20px]">nights_stay</span></button></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shadow-[0_0_12px_rgba(230,198,135,0.25)]"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-20 bg-surface min-h-[calc(100vh-140px)]"><div class="flex flex-col w-full pb-space-xl">
+<!-- Subtle Ambient Glow Orbs -->
+<div class="relative w-full overflow-hidden">
+<div class="absolute -top-40 left-1/4 w-96 h-96 bg-secondary-container/20 rounded-full blur-3xl pointer-events-none"></div>
+<div class="absolute top-60 right-10 w-[30rem] h-[30rem] bg-tertiary-container/10 rounded-full blur-[100px] pointer-events-none"></div>
+<div class="absolute top-20 left-10 w-72 h-72 bg-primary-container/10 rounded-full blur-[80px] pointer-events-none"></div>
+<div class="max-w-7xl mx-auto px-12 py-8 flex flex-col gap-space-xl relative z-10">
+<!-- TOP CONTROL & CELESTIAL FREQUENCY BAR -->
+<section class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-space-lg bg-surface-container-lowest/80 backdrop-blur-md p-space-lg rounded-xl shadow-xl">
+<!-- Topic Selection Pills -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[18px]">temp_preferences_custom</span>
+<span class="font-label-md text-label-md text-primary uppercase tracking-widest">Ý Niệm Trải Bài</span>
+</div>
+<div class="flex flex-wrap items-center gap-space-sm pt-space-xs" id="topic-selector">
+<button class="topic-btn px-space-md py-space-sm rounded-lg font-label-lg text-label-lg transition-all duration-300 flex items-center gap-space-xs bg-primary text-on-primary shadow-[0_0_16px_rgba(255,227,174,0.3)]" type="button">
+<span>💖</span><span>Tình Duyên</span>
+</button>
+<button class="topic-btn px-space-md py-space-sm rounded-lg font-label-lg text-label-lg transition-all duration-300 flex items-center gap-space-xs bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high" type="button">
+<span>💼</span><span>Sự Nghiệp</span>
+</button>
+<button class="topic-btn px-space-md py-space-sm rounded-lg font-label-lg text-label-lg transition-all duration-300 flex items-center gap-space-xs bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high" type="button">
+<span>💰</span><span>Tài Chính</span>
+</button>
+<button class="topic-btn px-space-md py-space-sm rounded-lg font-label-lg text-label-lg transition-all duration-300 flex items-center gap-space-xs bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high" type="button">
+<span>🌿</span><span>Chữa Lành</span>
+</button>
+<button class="topic-btn px-space-md py-space-sm rounded-lg font-label-lg text-label-lg transition-all duration-300 flex items-center gap-space-xs bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high" type="button">
+<span>🔮</span><span>Thức Tỉnh</span>
+</button>
+</div>
+</div>
+<!-- Cosmic Frequency Indicators -->
+<div class="flex items-center gap-space-lg bg-surface-container-high/60 px-space-lg py-space-md rounded-xl shadow-inner">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-secondary-container/40 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">graphic_eq</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase">Tần Số Năng Lượng</span>
+<span class="font-title-lg text-title-lg text-primary tracking-wide">888 Hz</span>
+</div>
+</div>
+<div class="w-px h-10 bg-surface-variant"></div>
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-tertiary-container/20 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[20px]">water_drop</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase">Nguyên Tố Chủ Đạo</span>
+<span class="font-title-lg text-title-lg text-tertiary tracking-wide">Nước &amp; Khí</span>
+</div>
+</div>
+<div class="w-px h-10 bg-surface-variant"></div>
+<div class="flex items-center gap-space-sm">
+<div class="relative w-10 h-10 flex items-center justify-center">
+<svg class="w-10 h-10 -rotate-90" viewbox="0 0 36 36">
+<path class="text-surface-container-highest stroke-current" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke-width="3"></path>
+<path class="text-primary stroke-current" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke-dasharray="96, 100" stroke-linecap="round" stroke-width="3"></path>
+</svg>
+<span class="material-symbols-outlined absolute text-[16px] text-primary">auto_mode</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase">Độ Hài Hòa Vực</span>
+<span class="font-title-lg text-title-lg text-primary tracking-wide">96%</span>
+</div>
+</div>
+</div>
+</section>
+<!-- SACRED ALTAR: 3-CARD SPREAD DISPLAY WITH 3D FLIP -->
+<section class="relative w-full bg-surface-container-low/90 rounded-xl p-space-xl shadow-2xl flex flex-col items-center">
+<!-- Spread Header Title & Instructions -->
+<div class="flex flex-col items-center text-center max-w-2xl mx-auto mb-space-xl">
+<div class="inline-flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-surface-container-high text-primary font-label-md text-label-md uppercase tracking-widest shadow-sm">
+<span class="material-symbols-outlined text-[16px]">stars</span>
+            Trải Bài Ba Ngã Rẽ Thời Không
+          </div>
+<h2 class="font-headline-xl text-headline-xl text-primary mt-space-sm mb-space-xs">Quá Khứ • Hiện Tại • Tương Lai</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Lắng nghe rung cảm tĩnh lặng, nhấp vào từng lá bài để lật mở hào quang huyền bí.</p>
+</div>
+<!-- The 3 Cards Landscape Altar with True 3D Flip Structure -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-xl w-full max-w-5xl justify-items-center">
+<!-- Card 1: The Moon (Past) -->
+<div class="group flex flex-col items-center w-full max-w-xs transition-transform duration-300 hover:-translate-y-2" id="slot-card-1">
+<div class="flex items-center gap-space-xs mb-space-md">
+<span class="font-label-lg text-label-lg uppercase tracking-wider text-secondary">Vị Trí I</span>
+<span class="text-on-surface-variant font-label-md">•</span>
+<span class="font-label-lg text-label-lg text-on-surface-variant uppercase">Quá Khứ</span>
+</div>
+<!-- 3D Perspective Card Container -->
+<div class="relative perspective-1200 w-64 h-96 cursor-pointer" onclick="toggleCardFlip('card-inner-1')">
+<!-- Shimmer burst container -->
+<div class="absolute -inset-4 rounded-2xl bg-gradient-to-r from-secondary/40 via-primary/30 to-secondary/40 blur-xl pointer-events-none opacity-0 transition-opacity duration-700" id="glow-card-inner-1"></div>
+<div class="card-flip-inner w-full h-full transform-style-3d relative rounded-xl shadow-[0_10px_35px_rgba(67,45,178,0.25)] hover:shadow-[0_0_35px_rgba(199,191,255,0.4)]" id="card-inner-1">
+<!-- CARD FRONT (Face side) -->
+<div class="absolute inset-0 w-full h-full rounded-xl p-space-xs bg-gradient-to-b from-primary/40 via-secondary/30 to-surface-container-high backface-hidden">
+<div class="w-full h-full rounded-lg overflow-hidden relative flex flex-col bg-surface-container-lowest">
+<img class="w-full h-64 object-cover" data-alt="Mystical tarot card XVIII The Moon, elegant gold filigree border, celestial dark indigo night sky, large glowing luminous moon above, two dogs howling beneath, surreal sacred geometry water pool, ethereal deep navy tones, hyper detailed luxury artwork" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAcYgdvrwrUGETf5v-cu-I2hiNFZb40BkW9xRBb7wMDRN3W47hk4QHNOCQwz-8sS19OScpCtmOEdRPR0gL3o9H-1F7OfqY5K-v5rv0GVyCSO6KCxzmcDMDEweuJpmEjQANUaWnepW60DzLfVFP6UC1FvEnET2KWSZJ3kLmchoacwRrRwCbOYa-oYioLc9aoBfgFIW7_y7cQceAnGHJgr055CELXD8S7z6ppH3K3QztN"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-black/20"></div>
+<div class="p-space-md flex flex-col justify-end flex-grow relative z-10">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-tertiary uppercase tracking-widest">Arcana XVIII</span>
+<span class="material-symbols-outlined text-tertiary text-[18px]">bedtime</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mt-space-xs">The Moon</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs">Mặt Trăng • Ảo ảnh &amp; Trực giác</p>
+</div>
+<!-- Quick flip badge button -->
+<button aria-label="Lật úp bài" class="absolute top-2 right-2 w-8 h-8 rounded-full bg-surface-container-highest/80 backdrop-blur text-primary flex items-center justify-center hover:scale-110 transition-transform shadow-md" onclick="event.stopPropagation(); toggleCardFlip('card-inner-1')" type="button">
+<span class="material-symbols-outlined text-[16px]">3d_rotation</span>
+</button>
+</div>
+</div>
+<!-- CARD BACK (Mystical celestial reverse side) -->
+<div class="absolute inset-0 w-full h-full rounded-xl p-space-xs bg-gradient-to-b from-primary/50 via-secondary/40 to-surface-container-highest rotate-y-180 backface-hidden">
+<div class="w-full h-full rounded-lg bg-[#0e0b19] border border-primary/30 flex flex-col items-center justify-between p-space-md relative overflow-hidden">
+<!-- Sacred geometry background ornament -->
+<div class="absolute inset-0 opacity-20 pointer-events-none flex items-center justify-center">
+<div class="w-48 h-48 rounded-full border border-primary/40 border-dashed animate-spin" style="animation-duration: 40s;"></div>
+<div class="absolute w-36 h-36 border border-secondary rotate-45"></div>
+<div class="absolute w-36 h-36 border border-tertiary -rotate-45"></div>
+</div>
+<div class="flex items-center justify-between w-full relative z-10">
+<span class="font-label-md text-label-md text-primary uppercase tracking-widest">TAROT ARCANA</span>
+<span class="material-symbols-outlined text-primary text-[18px]">auto_awesome</span>
+</div>
+<div class="flex flex-col items-center gap-space-xs text-center relative z-10">
+<div class="w-16 h-16 rounded-full bg-surface-container-high/80 border border-primary/40 flex items-center justify-center shadow-[0_0_20px_rgba(255,227,174,0.3)]">
+<span class="material-symbols-outlined text-primary text-[32px]">nightlight_round</span>
+</div>
+<span class="font-title-lg text-title-lg text-primary mt-space-xs">Cánh Cổng Quá Khứ</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant max-w-[170px]">Chạm để lật mở thông điệp tiền duyên</span>
+</div>
+<div class="w-full flex items-center justify-center gap-space-xs text-secondary font-label-md text-label-md tracking-wider relative z-10">
+<span class="material-symbols-outlined text-[14px]">touch_app</span>
+<span>CHẠM ĐỂ KHAI MỞ</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-space-md flex flex-col items-center gap-space-xs">
+<span class="inline-block px-space-md py-space-xs rounded-full bg-surface-container text-secondary text-label-md uppercase font-label-md tracking-wider">Tiềm Thức Chưa Lời</span>
+<button class="text-xs text-primary/80 hover:text-primary flex items-center gap-1 mt-1 transition-colors" onclick="toggleCardFlip('card-inner-1')">
+<span class="material-symbols-outlined text-[14px]">flip</span>
+<span class="font-label-md">Lật / Xem mặt sau</span>
+</button>
+</div>
+</div>
+<!-- Card 2: The Star (Central Card - Present - Elevated Highlight) -->
+<div class="group flex flex-col items-center w-full max-w-xs transition-transform duration-300 hover:-translate-y-2 -mt-4" id="slot-card-2">
+<div class="flex items-center gap-space-xs mb-space-md">
+<span class="font-label-lg text-label-lg uppercase tracking-wider text-primary">Vị Trí II</span>
+<span class="text-on-surface-variant font-label-md">•</span>
+<span class="font-label-lg text-label-lg text-primary uppercase">Hiện Tại</span>
+</div>
+<!-- 3D Perspective Card Container -->
+<div class="relative perspective-1200 w-64 h-96 cursor-pointer scale-105" onclick="toggleCardFlip('card-inner-2')">
+<!-- Shimmer burst container -->
+<div class="absolute -inset-5 rounded-2xl bg-gradient-to-r from-primary/50 via-tertiary/40 to-primary/50 blur-2xl pointer-events-none opacity-0 transition-opacity duration-700" id="glow-card-inner-2"></div>
+<div class="card-flip-inner w-full h-full transform-style-3d relative rounded-xl shadow-[0_0_40px_rgba(255,227,174,0.4)] hover:shadow-[0_0_55px_rgba(128,249,249,0.6)]" id="card-inner-2">
+<!-- CARD FRONT (Face side) -->
+<div class="absolute inset-0 w-full h-full rounded-xl p-space-xs bg-gradient-to-b from-primary via-tertiary/40 to-surface-container-highest backface-hidden">
+<div class="w-full h-full rounded-lg overflow-hidden relative flex flex-col bg-surface-container-lowest">
+<img class="w-full h-64 object-cover" data-alt="Mystical tarot card XVII The Star, gilded gold ornate framing, radiant glowing celestial maiden pouring water onto earth and pool, giant eight-pointed glowing golden star, cosmic starlight cyan and violet background, ethereal luminous sanctuary, fine art masterpiece" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNtbcvOfhHBkWvqKNXExDLBAc68HXmHPrVgrYbA69YHBIcEzqlLb0EO0ajv2d1aqpOrUMcPUAZjBkQgjB8lciIOektyhlRW9Cl93bTaLcBdOHOj3615EGQ19aV3WSL-LirIF98ZLnuTxhAoNqVEYcKno0yM7nDBqbpiHjC77SLbPElS8oa4WZ5LioJq8VKNoRj3ugRruDSZD0s8CnTIBBCoWzJFrm8n0FIz5OMsEmG"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-black/20"></div>
+<div class="p-space-md flex flex-col justify-end flex-grow relative z-10">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-primary uppercase tracking-widest">Arcana XVII</span>
+<span class="material-symbols-outlined text-primary text-[18px]">auto_awesome</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mt-space-xs">The Star</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs">Ngôi Sao • Hy vọng &amp; Chữa lành</p>
+</div>
+<!-- Quick flip badge button -->
+<button aria-label="Lật úp bài" class="absolute top-2 right-2 w-8 h-8 rounded-full bg-primary/30 backdrop-blur text-primary flex items-center justify-center hover:scale-110 transition-transform shadow-md" onclick="event.stopPropagation(); toggleCardFlip('card-inner-2')" type="button">
+<span class="material-symbols-outlined text-[16px]">3d_rotation</span>
+</button>
+</div>
+</div>
+<!-- CARD BACK (Mystical celestial reverse side) -->
+<div class="absolute inset-0 w-full h-full rounded-xl p-space-xs bg-gradient-to-b from-primary via-tertiary to-secondary rotate-y-180 backface-hidden">
+<div class="w-full h-full rounded-lg bg-[#0d091e] border-2 border-primary/50 flex flex-col items-center justify-between p-space-md relative overflow-hidden">
+<!-- Sacred geometry background ornament -->
+<div class="absolute inset-0 opacity-25 pointer-events-none flex items-center justify-center">
+<div class="w-52 h-52 rounded-full border border-primary animate-spin" style="animation-duration: 30s;"></div>
+<div class="absolute w-40 h-40 border border-tertiary rotate-12"></div>
+<div class="absolute w-40 h-40 border border-primary -rotate-12"></div>
+</div>
+<div class="flex items-center justify-between w-full relative z-10">
+<span class="font-label-md text-label-md text-primary uppercase tracking-widest">ARCANA SACRED</span>
+<span class="material-symbols-outlined text-tertiary text-[20px]">flare</span>
+</div>
+<div class="flex flex-col items-center gap-space-xs text-center relative z-10">
+<div class="w-20 h-20 rounded-full bg-gradient-to-br from-primary/30 to-tertiary/20 border-2 border-primary flex items-center justify-center shadow-[0_0_30px_rgba(255,227,174,0.5)]">
+<span class="material-symbols-outlined text-primary text-[40px]">sparkles</span>
+</div>
+<span class="font-title-lg text-title-lg text-primary mt-space-xs">Tâm Điểm Hiện Tại</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant max-w-[180px]">Ánh sáng dẫn lối linh hồn đang hiển lộ</span>
+</div>
+<div class="w-full flex items-center justify-center gap-space-xs text-primary font-label-md text-label-md tracking-wider relative z-10">
+<span class="material-symbols-outlined text-[14px]">touch_app</span>
+<span>CHẠM ĐỂ KHAI MỞ</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-space-md flex flex-col items-center gap-space-xs">
+<span class="inline-block px-space-md py-space-xs rounded-full bg-primary/20 text-primary text-label-md uppercase font-label-md tracking-wider">Tâm Điểm Dẫn Lối</span>
+<button class="text-xs text-primary/80 hover:text-primary flex items-center gap-1 mt-1 transition-colors" onclick="toggleCardFlip('card-inner-2')">
+<span class="material-symbols-outlined text-[14px]">flip</span>
+<span class="font-label-md">Lật / Xem mặt sau</span>
+</button>
+</div>
+</div>
+<!-- Card 3: The Fool (Future) -->
+<div class="group flex flex-col items-center w-full max-w-xs transition-transform duration-300 hover:-translate-y-2" id="slot-card-3">
+<div class="flex items-center gap-space-xs mb-space-md">
+<span class="font-label-lg text-label-lg uppercase tracking-wider text-tertiary">Vị Trí III</span>
+<span class="text-on-surface-variant font-label-md">•</span>
+<span class="font-label-lg text-label-lg text-on-surface-variant uppercase">Tương Lai</span>
+</div>
+<!-- 3D Perspective Card Container -->
+<div class="relative perspective-1200 w-64 h-96 cursor-pointer" onclick="toggleCardFlip('card-inner-3')">
+<!-- Shimmer burst container -->
+<div class="absolute -inset-4 rounded-2xl bg-gradient-to-r from-tertiary/40 via-primary/30 to-tertiary/40 blur-xl pointer-events-none opacity-0 transition-opacity duration-700" id="glow-card-inner-3"></div>
+<div class="card-flip-inner w-full h-full transform-style-3d relative rounded-xl shadow-[0_10px_35px_rgba(97,220,220,0.2)] hover:shadow-[0_0_35px_rgba(128,249,249,0.45)]" id="card-inner-3">
+<!-- CARD FRONT (Face side) -->
+<div class="absolute inset-0 w-full h-full rounded-xl p-space-xs bg-gradient-to-b from-tertiary/40 via-primary/20 to-surface-container-high backface-hidden">
+<div class="w-full h-full rounded-lg overflow-hidden relative flex flex-col bg-surface-container-lowest">
+<img class="w-full h-64 object-cover" data-alt="Mystical tarot card 0 The Fool, ornate celestial borders, a youthful traveler standing atop a luminous cliff gazing into infinite galaxy nebula, white companion dog leaping with joy, holding a white cosmic lotus, astral sunrise, deep navy and gilded gold atmosphere" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKgBxMz7BRFGYLzurhP_-zzygEXn8rPQHdj29bpMWccJhjYnuq5Uoa66usmK4hTCtxSbgWmZmaeoZYmEX1DnhfQkDMvOYH-A5BCiIKunFAPuFoYDZ_QPReyFT8v4Ra-9gnolaiN9qPu9DbzK5SczYZLU1g27dv4MEQeNN_TrNcqdIys-6WKTY_nvWphBTFsxFzYTQBdFqZkZnOlqTqCvmO9A4DsqalxyOh1XxDFa3f"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-black/20"></div>
+<div class="p-space-md flex flex-col justify-end flex-grow relative z-10">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-tertiary uppercase tracking-widest">Arcana 0</span>
+<span class="material-symbols-outlined text-tertiary text-[18px]">explore</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mt-space-xs">The Fool</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs">Kẻ Khờ • Tự do &amp; Khởi đầu mới</p>
+</div>
+<!-- Quick flip badge button -->
+<button aria-label="Lật úp bài" class="absolute top-2 right-2 w-8 h-8 rounded-full bg-surface-container-highest/80 backdrop-blur text-tertiary flex items-center justify-center hover:scale-110 transition-transform shadow-md" onclick="event.stopPropagation(); toggleCardFlip('card-inner-3')" type="button">
+<span class="material-symbols-outlined text-[16px]">3d_rotation</span>
+</button>
+</div>
+</div>
+<!-- CARD BACK (Mystical celestial reverse side) -->
+<div class="absolute inset-0 w-full h-full rounded-xl p-space-xs bg-gradient-to-b from-tertiary/50 via-primary/30 to-surface-container-highest rotate-y-180 backface-hidden">
+<div class="w-full h-full rounded-lg bg-[#0e0b19] border border-tertiary/40 flex flex-col items-center justify-between p-space-md relative overflow-hidden">
+<!-- Sacred geometry background ornament -->
+<div class="absolute inset-0 opacity-20 pointer-events-none flex items-center justify-center">
+<div class="w-48 h-48 rounded-full border border-tertiary/40 border-dashed animate-spin" style="animation-duration: 45s;"></div>
+<div class="absolute w-36 h-36 border border-primary rotate-45"></div>
+<div class="absolute w-36 h-36 border border-secondary -rotate-45"></div>
+</div>
+<div class="flex items-center justify-between w-full relative z-10">
+<span class="font-label-md text-label-md text-tertiary uppercase tracking-widest">TAROT ARCANA</span>
+<span class="material-symbols-outlined text-tertiary text-[18px]">all_inclusive</span>
+</div>
+<div class="flex flex-col items-center gap-space-xs text-center relative z-10">
+<div class="w-16 h-16 rounded-full bg-surface-container-high/80 border border-tertiary/40 flex items-center justify-center shadow-[0_0_20px_rgba(97,220,220,0.3)]">
+<span class="material-symbols-outlined text-tertiary text-[32px]">flight_takeoff</span>
+</div>
+<span class="font-title-lg text-title-lg text-tertiary mt-space-xs">Cánh Cổng Tương Lai</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant max-w-[170px]">Chạm để lật mở hướng đi định mệnh</span>
+</div>
+<div class="w-full flex items-center justify-center gap-space-xs text-tertiary font-label-md text-label-md tracking-wider relative z-10">
+<span class="material-symbols-outlined text-[14px]">touch_app</span>
+<span>CHẠM ĐỂ KHAI MỞ</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-space-md flex flex-col items-center gap-space-xs">
+<span class="inline-block px-space-md py-space-xs rounded-full bg-surface-container text-tertiary text-label-md uppercase font-label-md tracking-wider">Cánh Cổng Tái Sinh</span>
+<button class="text-xs text-primary/80 hover:text-primary flex items-center gap-1 mt-1 transition-colors" onclick="toggleCardFlip('card-inner-3')">
+<span class="material-symbols-outlined text-[14px]">flip</span>
+<span class="font-label-md">Lật / Xem mặt sau</span>
+</button>
+</div>
+</div>
+</div>
+<!-- ARC OF CARDS READY TO BE DRAWN / RE-SHUFFLED WITH 3D FLIP INTERACTION -->
+<div class="w-full max-w-4xl mt-space-xl pt-space-lg flex flex-col items-center">
+<div class="flex items-center justify-between w-full mb-space-md px-space-sm">
+<span class="font-label-lg text-label-lg uppercase tracking-wider text-on-surface-variant flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px]">style</span>
+              Bộ Ẩn Chính Chưa Mở (Major Arcana) • Nhấp vào lá bài để rút và hoán chuyển
+            </span>
+<button class="group flex items-center gap-space-xs font-label-md text-label-md text-primary hover:text-tertiary uppercase tracking-wider transition-colors" id="shuffle-deck-btn" onclick="shuffleArcDeck()" type="button">
+<span class="material-symbols-outlined text-[16px] group-hover:rotate-180 transition-transform duration-500" id="shuffle-icon">sync</span>
+              Tráo Lại Bộ Bài
+            </button>
+</div>
+<!-- Cards Deck Arc Interactive Carousel -->
+<div class="flex items-center justify-center -space-x-8 hover:-space-x-3 transition-all duration-500 py-space-md w-full overflow-x-auto perspective-1200" id="deck-carousel">
+<div class="deck-card w-20 h-32 rounded-lg bg-surface-container-high shadow-lg transform -rotate-12 hover:-translate-y-5 hover:rotate-0 hover:z-20 transition-all duration-300 cursor-pointer p-1" onclick="drawFromDeck(this, 1)">
+<div class="w-full h-full rounded bg-surface-container-lowest border border-primary/20 flex flex-col items-center justify-center relative overflow-hidden group">
+<span class="material-symbols-outlined text-primary text-[20px] opacity-60 group-hover:scale-125 transition-transform">stars</span>
+<span class="text-[9px] text-on-surface-variant mt-1 font-label-md">I</span>
+</div>
+</div>
+<div class="deck-card w-20 h-32 rounded-lg bg-surface-container-high shadow-lg transform -rotate-6 hover:-translate-y-5 hover:rotate-0 hover:z-20 transition-all duration-300 cursor-pointer p-1" onclick="drawFromDeck(this, 2)">
+<div class="w-full h-full rounded bg-surface-container-lowest border border-primary/20 flex flex-col items-center justify-center relative overflow-hidden group">
+<span class="material-symbols-outlined text-primary text-[20px] opacity-60 group-hover:scale-125 transition-transform">auto_awesome</span>
+<span class="text-[9px] text-on-surface-variant mt-1 font-label-md">IV</span>
+</div>
+</div>
+<div class="deck-card w-20 h-32 rounded-lg bg-surface-container-high shadow-lg transform -rotate-3 hover:-translate-y-5 hover:rotate-0 hover:z-20 transition-all duration-300 cursor-pointer p-1" onclick="drawFromDeck(this, 3)">
+<div class="w-full h-full rounded bg-surface-container-lowest border border-primary/20 flex flex-col items-center justify-center relative overflow-hidden group">
+<span class="material-symbols-outlined text-primary text-[20px] opacity-60 group-hover:scale-125 transition-transform">wb_sunny</span>
+<span class="text-[9px] text-on-surface-variant mt-1 font-label-md">VII</span>
+</div>
+</div>
+<!-- Central Deck Card with Halo -->
+<div class="deck-card w-20 h-32 rounded-lg bg-primary/40 shadow-[0_0_20px_rgba(255,227,174,0.35)] transform hover:-translate-y-6 hover:scale-110 hover:z-30 transition-all duration-300 cursor-pointer p-1" onclick="drawFromDeck(this, 2)">
+<div class="w-full h-full rounded bg-surface-container border border-primary flex flex-col items-center justify-center">
+<span class="material-symbols-outlined text-primary text-[24px] animate-pulse">flare</span>
+<span class="text-[9px] text-primary mt-1 font-label-md font-bold">X</span>
+</div>
+</div>
+<div class="deck-card w-20 h-32 rounded-lg bg-surface-container-high shadow-lg transform rotate-3 hover:-translate-y-5 hover:rotate-0 hover:z-20 transition-all duration-300 cursor-pointer p-1" onclick="drawFromDeck(this, 1)">
+<div class="w-full h-full rounded bg-surface-container-lowest border border-primary/20 flex flex-col items-center justify-center relative overflow-hidden group">
+<span class="material-symbols-outlined text-primary text-[20px] opacity-60 group-hover:scale-125 transition-transform">shield</span>
+<span class="text-[9px] text-on-surface-variant mt-1 font-label-md">XIV</span>
+</div>
+</div>
+<div class="deck-card w-20 h-32 rounded-lg bg-surface-container-high shadow-lg transform rotate-6 hover:-translate-y-5 hover:rotate-0 hover:z-20 transition-all duration-300 cursor-pointer p-1" onclick="drawFromDeck(this, 3)">
+<div class="w-full h-full rounded bg-surface-container-lowest border border-primary/20 flex flex-col items-center justify-center relative overflow-hidden group">
+<span class="material-symbols-outlined text-primary text-[20px] opacity-60 group-hover:scale-125 transition-transform">all_inclusive</span>
+<span class="text-[9px] text-on-surface-variant mt-1 font-label-md">XIX</span>
+</div>
+</div>
+<div class="deck-card w-20 h-32 rounded-lg bg-surface-container-high shadow-lg transform rotate-12 hover:-translate-y-5 hover:rotate-0 hover:z-20 transition-all duration-300 cursor-pointer p-1" onclick="drawFromDeck(this, 2)">
+<div class="w-full h-full rounded bg-surface-container-lowest border border-primary/20 flex flex-col items-center justify-center relative overflow-hidden group">
+<span class="material-symbols-outlined text-primary text-[20px] opacity-60 group-hover:scale-125 transition-transform">diamond</span>
+<span class="text-[9px] text-on-surface-variant mt-1 font-label-md">XXI</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- DETAILED 3-COLUMN INTERPRETATION PANEL -->
+<section class="flex flex-col gap-space-lg">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[24px]">menu_book</span>
+<h3 class="font-headline-lg text-headline-lg text-on-surface tracking-wide">Luận Giải Chi Tiết Trải Bài</h3>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest">Thời khắc giải mã: 23:45 • Trăng Thượng Huyền</span>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-space-lg">
+<!-- Col 1: Past / The Moon -->
+<div class="bg-surface-container-low rounded-xl p-space-lg flex flex-col justify-between shadow-xl transition-all duration-300 hover:bg-surface-container">
+<div class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<span class="px-space-md py-space-xs rounded bg-surface-container-high font-label-md text-label-md text-secondary uppercase tracking-wider">Quá Khứ • XVIII</span>
+<span class="material-symbols-outlined text-secondary text-[20px]">nightlight</span>
+</div>
+<h4 class="font-headline-md text-headline-md text-primary">Vết Thương Tiềm Thức</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                Lá bài The Moon đại diện cho những bóng mây sợ hãi, sự bất an và các hiểu lầm chưa từng được tỏ bày trong quá khứ. Bạn có thể từng bị bủa vây bởi các giả định mơ hồ, dẫn đến phản ứng phòng vệ hoặc khép kín cảm xúc.
+              </p>
+<div class="bg-surface-container-lowest/60 p-space-md rounded-lg flex flex-col gap-space-xs">
+<span class="font-label-md text-label-md text-secondary uppercase">Khóa Năng Lượng</span>
+<p class="font-body-sm text-body-sm text-on-surface">Đừng phủ nhận bóng tối của bạn. Hãy nhìn nhận nó như một đứa trẻ bên trong đang khát khao được lắng nghe.</p>
+</div>
+</div>
+<div class="pt-space-md flex items-center gap-space-sm text-on-surface-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px] text-tertiary">check_circle</span>
+<span>Đã hoàn tất thanh lọc năng lượng</span>
+</div>
+</div>
+<!-- Col 2: Present / The Star -->
+<div class="bg-surface-container rounded-xl p-space-lg flex flex-col justify-between shadow-2xl relative overflow-hidden">
+<div class="absolute -top-12 -right-12 w-28 h-28 bg-primary/10 rounded-full blur-2xl"></div>
+<div class="flex flex-col gap-space-md relative z-10">
+<div class="flex items-center justify-between">
+<span class="px-space-md py-space-xs rounded bg-primary/20 font-label-md text-label-md text-primary uppercase tracking-wider">Hiện Tại • XVII</span>
+<span class="material-symbols-outlined text-primary text-[20px]">auto_awesome</span>
+</div>
+<h4 class="font-headline-md text-headline-md text-primary">Ánh Sáng Chữa Lành</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                The Star mang đến dòng cam lồ thanh khiết của hy vọng. Lúc này tâm trí bạn đang bước ra khỏi mê cung của The Moon. Nguồn năng lượng tích cực đang tuôn chảy, vũ trụ mời gọi bạn đặt niềm tin tuyệt đối vào hành trình phục hồi tự nhiên.
+              </p>
+<div class="bg-surface-container-lowest/60 p-space-md rounded-lg flex flex-col gap-space-xs">
+<span class="font-label-md text-label-md text-primary uppercase">Thần Chú Hiện Tại</span>
+<p class="font-body-sm text-body-sm text-on-surface">“Tôi buông xả âu lo và cho phép ánh sao tái sinh niềm tin trong trái tim mình.”</p>
+</div>
+</div>
+<div class="pt-space-md flex items-center gap-space-sm text-primary font-label-md text-label-md relative z-10">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+<span>Trạng thái tiếp nhận cao độ</span>
+</div>
+</div>
+<!-- Col 3: Future / The Fool -->
+<div class="bg-surface-container-low rounded-xl p-space-lg flex flex-col justify-between shadow-xl transition-all duration-300 hover:bg-surface-container">
+<div class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<span class="px-space-md py-space-xs rounded bg-surface-container-high font-label-md text-label-md text-tertiary uppercase tracking-wider">Tương Lai • 0</span>
+<span class="material-symbols-outlined text-tertiary text-[20px]">flight_takeoff</span>
+</div>
+<h4 class="font-headline-md text-headline-md text-primary">Khởi Đầu Tự Do</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                The Fool là bước nhảy lượng tử của niềm tin ngây thơ và can đảm. Một trang mới hoàn toàn sạch bóng những định kiến cũ sắp mở ra. Đừng ngần ngại đón nhận thử thách mới mà không cần bản đồ dự liệu hoàn hảo.
+              </p>
+<div class="bg-surface-container-lowest/60 p-space-md rounded-lg flex flex-col gap-space-xs">
+<span class="font-label-md text-label-md text-tertiary uppercase">Hành Động Khuyên Nhủ</span>
+<p class="font-body-sm text-body-sm text-on-surface">Can đảm nói 'Có' với cơ hội bất ngờ xuất hiện trong vòng 21 ngày tới.</p>
+</div>
+</div>
+<div class="pt-space-md flex items-center gap-space-sm text-on-surface-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px] text-tertiary">upcoming</span>
+<span>Tiềm năng vô cực chưa giới hạn</span>
+</div>
+</div>
+</div>
+</section>
+<!-- SACRED ADVICE & SOUL LESSON BANNER -->
+<section class="w-full bg-gradient-to-r from-surface-container-lowest via-surface-container-low to-surface-container-lowest p-space-xl rounded-xl shadow-xl flex flex-col lg:flex-row items-center justify-between gap-space-xl">
+<div class="flex items-start gap-space-lg max-w-3xl">
+<div class="w-14 h-14 rounded-full bg-primary/20 flex-shrink-0 flex items-center justify-center text-primary shadow-[0_0_20px_rgba(255,227,174,0.3)]">
+<span class="material-symbols-outlined text-[28px]">psychology_alt</span>
+</div>
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-xs text-primary font-label-md text-label-md uppercase tracking-widest">
+<span class="material-symbols-outlined text-[16px]">tips_and_updates</span>
+              Lời Khuyên Vũ Trụ &amp; Bài Học Linh Hồn
+            </div>
+<h4 class="font-headline-md text-headline-md text-on-surface">Vượt qua ảo ảnh của bản ngã để bước vào cõi hoan lạc</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">
+              Bộ ba bài kết hợp (The Moon → The Star → The Fool) là một trong những chuỗi chuyển hóa tâm thức trác tuyệt nhất của Tarot. Bạn đang đi từ cõi vô minh đầy nỗi sợ, chạm vào suối nguồn hồi sinh và sẵn sàng hóa thân thành đứa trẻ tinh khôi của vũ trụ. Hãy cởi bỏ hành lý nặng nề của quá khứ.
+            </p>
+</div>
+</div>
+<div class="flex flex-col sm:flex-row lg:flex-col gap-space-sm w-full lg:w-auto flex-shrink-0">
+<button class="px-space-lg py-space-md rounded-lg font-label-lg text-label-lg uppercase tracking-wider bg-primary text-on-primary font-semibold hover:shadow-[0_0_25px_rgba(255,227,174,0.4)] transition-all duration-300 flex items-center justify-center gap-space-xs" type="button">
+<span class="material-symbols-outlined text-[20px]">bookmark</span>
+            Lưu Vào Nhật Ký
+          </button>
+<button class="px-space-lg py-space-md rounded-lg font-label-lg text-label-lg uppercase tracking-wider bg-surface-container-high text-on-surface hover:bg-surface-bright transition-all duration-300 flex items-center justify-center gap-space-xs" type="button">
+<span class="material-symbols-outlined text-[20px]">forum</span>
+            Hỏi Thấu Đáo AI Oracle
+          </button>
+</div>
+</section>
+<!-- SOCIAL SHARING & ACTION TRAY -->
+<section class="flex flex-col sm:flex-row items-center justify-between gap-space-md p-space-md bg-surface-container-lowest/60 rounded-xl">
+<div class="flex items-center gap-space-xs text-on-surface-variant font-label-md text-label-md uppercase tracking-wider">
+<span class="material-symbols-outlined text-[18px]">share</span>
+          Lan Tỏa Tần Số Tích Cực Này:
+        </div>
+<div class="flex flex-wrap items-center gap-space-sm">
+<!-- Download Card HD -->
+<button class="px-space-md py-space-sm rounded-lg bg-surface-container hover:bg-surface-container-high text-primary font-label-md text-label-md uppercase tracking-wider transition-colors flex items-center gap-space-xs shadow-sm" type="button">
+<span class="material-symbols-outlined text-[16px]">file_download</span>
+            Tải Ảnh HD
+          </button>
+<!-- Facebook Share -->
+<button class="px-space-md py-space-sm rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md uppercase tracking-wider transition-colors flex items-center gap-space-xs shadow-sm" type="button">
+<span class="material-symbols-outlined text-[16px]">share_windows</span>
+            Facebook
+          </button>
+<!-- Zalo Share -->
+<button class="px-space-md py-space-sm rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md uppercase tracking-wider transition-colors flex items-center gap-space-xs shadow-sm" type="button">
+<span class="material-symbols-outlined text-[16px]">chat</span>
+            Zalo
+          </button>
+<!-- Copy Link -->
+<button class="px-space-md py-space-sm rounded-lg bg-surface-container hover:bg-surface-container-high text-tertiary font-label-md text-label-md uppercase tracking-wider transition-colors flex items-center gap-space-xs shadow-sm" onclick="navigator.clipboard.writeText(window.location.href); alert('Đã sao chép liên kết quẻ bài thiêng liêng!');" type="button">
+<span class="material-symbols-outlined text-[16px]">link</span>
+            Sao Chép Quẻ
+          </button>
+</div>
+</section>
+</div>
+</div>
+</div>
+<script>
+  // 3D Flip & Celestial Glow Animation
+  function toggleCardFlip(cardInnerId) {
+    const cardEl = document.getElementById(cardInnerId);
+    if (!cardEl) return;
+
+    cardEl.classList.toggle('card-flipped');
+
+    // Aura pulse burst trigger
+    const glowEl = document.getElementById('glow-' + cardInnerId);
+    if (glowEl) {
+      glowEl.classList.remove('shimmer-burst');
+      // Trigger DOM reflow to replay shimmer animation
+      void glowEl.offsetWidth;
+      glowEl.classList.add('shimmer-burst');
+    }
+  }
+
+  // Draw card from bottom deck to one of the 3 slots
+  function drawFromDeck(deckCardEl, slotIndex) {
+    deckCardEl.classList.add('card-draw-anim');
+    setTimeout(() => {
+      deckCardEl.classList.remove('card-draw-anim');
+      const targetCardId = 'card-inner-' + slotIndex;
+      toggleCardFlip(targetCardId);
+    }, 400);
+  }
+
+  // Shuffle Deck Animation
+  function shuffleArcDeck() {
+    const icon = document.getElementById('shuffle-icon');
+    if (icon) {
+      icon.classList.add('rotate-[360deg]');
+      setTimeout(() => icon.classList.remove('rotate-[360deg]'), 600);
+    }
+    const deckCards = document.querySelectorAll('#deck-carousel .deck-card');
+    deckCards.forEach((card, idx) => {
+      card.style.transform = 'translateY(-24px) scale(0.95)';
+      setTimeout(() => {
+        card.style.transform = '';
+      }, 200 + idx * 60);
+    });
+  }
+
+  // Topic pills switching interaction
+  const topicButtons = document.querySelectorAll('#topic-selector .topic-btn');
+  topicButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      topicButtons.forEach(b => {
+        b.classList.remove('bg-primary', 'text-on-primary', 'shadow-[0_0_16px_rgba(255,227,174,0.3)]');
+        b.classList.add('bg-surface-container', 'text-on-surface-variant');
+      });
+      btn.classList.add('bg-primary', 'text-on-primary', 'shadow-[0_0_16px_rgba(255,227,174,0.3)]');
+      btn.classList.remove('bg-surface-container', 'text-on-surface-variant');
+    });
+  });
+</script></main><footer class="w-full bg-surface-container-lowest/80 py-space-xl mt-space-xl"><div class="max-w-7xl mx-auto px-margin flex flex-col md:flex-row items-center justify-between gap-space-lg"><div class="flex flex-col items-center md:items-start gap-space-xs"><div class="flex items-center gap-space-xs text-primary"><span class="material-symbols-outlined text-[18px]">stars</span><span class="font-title-lg text-title-lg tracking-wide">Tarot Arcana</span></div><p class="font-body-sm text-body-sm text-on-surface-variant">Nơi tâm trí hướng về thế giới tinh tú và sự thấu suốt nội tâm.</p></div><div class="flex items-center gap-space-lg text-on-surface-variant font-label-md text-label-md uppercase tracking-wider"><a class="hover:text-tertiary transition-colors" data-path="huong-dan-y-nghia" href="#">Biểu Tượng Học</a><a class="hover:text-tertiary transition-colors" data-path="tra-cuu-bai" href="#">78 Lá Bài</a><a class="hover:text-tertiary transition-colors" data-path="nhat-ky-trai-bai" href="#">Bảo Mật Nhật Ký</a></div><div class="font-body-sm text-body-sm text-on-surface-variant text-center md:text-right">© 2025 Tarot Arcana. Di sản huyền học tinh tú và tĩnh lặng.</div></div></footer></body></html>

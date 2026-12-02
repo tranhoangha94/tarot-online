@@ -1,0 +1,283 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Color Palette from Stitch Design */
+  --color-surface: #141122;
+  --color-background: #141122;
+  --color-surface-dim: #141122;
+  --color-surface-container-lowest: #0f0c1d;
+  --color-surface-container-low: #1c192b;
+  --color-surface-container: #201d2f;
+  --color-surface-container-high: #2b283a;
+  --color-surface-container-highest: #363245;
+  --color-surface-variant: #363245;
+  --color-surface-bright: #3a374a;
+  --color-inverse-surface: #e6dff8;
+  --color-inverse-on-surface: #322e41;
+
+  --color-primary: #ffe3ae;
+  --color-primary-container: #e6c687;
+  --color-primary-fixed: #ffdfa0;
+  --color-primary-fixed-dim: #e2c384;
+  --color-inverse-primary: #735b27;
+  --color-surface-tint: #e2c384;
+  --color-on-primary: #402d00;
+  --color-on-primary-container: #68511e;
+  --color-on-primary-fixed: #261a00;
+  --color-on-primary-fixed-variant: #594311;
+
+  --color-secondary: #c7bfff;
+  --color-secondary-container: #432db2;
+  --color-secondary-fixed: #e5deff;
+  --color-secondary-fixed-dim: #c7bfff;
+  --color-on-secondary: #2b039c;
+  --color-on-secondary-container: #b5abff;
+  --color-on-secondary-fixed: #180065;
+  --color-on-secondary-fixed-variant: #432db2;
+
+  --color-tertiary: #80f9f9;
+  --color-tertiary-container: #61dcdc;
+  --color-tertiary-fixed: #7cf5f5;
+  --color-tertiary-fixed-dim: #5dd9d9;
+  --color-on-tertiary: #003737;
+  --color-on-tertiary-container: #005f5f;
+  --color-on-tertiary-fixed: #002020;
+  --color-on-tertiary-fixed-variant: #004f50;
+
+  --color-on-surface: #e6dff8;
+  --color-on-background: #e6dff8;
+  --color-on-surface-variant: #d0c5b5;
+  --color-outline: #998f81;
+  --color-outline-variant: #4d463a;
+
+  --color-error: #ffb4ab;
+  --color-error-container: #93000a;
+  --color-on-error: #690005;
+  --color-on-error-container: #ffdad6;
+
+  /* Spacing tokens */
+  --spacing-space-xs: 0.25rem;
+  --spacing-space-sm: 0.5rem;
+  --spacing-space-md: 1rem;
+  --spacing-space-lg: 1.5rem;
+  --spacing-space-xl: 2.25rem;
+  --spacing-margin: 1.25rem;
+  --spacing-margin-sm: 1rem;
+  --spacing-gutter: 1rem;
+  --spacing-gutter-sm: 0.75rem;
+
+  /* Fonts */
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-headline-xl: "Playfair Display", Georgia, serif;
+  --font-headline-xl-mobile: "Playfair Display", Georgia, serif;
+  --font-headline-lg: "Playfair Display", Georgia, serif;
+  --font-headline-md: "Playfair Display", Georgia, serif;
+  --font-title-lg: "Playfair Display", Georgia, serif;
+  --font-body-lg: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-body-md: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-body-sm: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-label-lg: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-label-md: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: #141122;
+    color: #e6dff8;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    overscroll-behavior: none;
+  }
+
+  ::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Custom Type Scale Utilities matching Stitch tokens */
+.text-headline-xl {
+  font-size: 38px;
+  line-height: 46px;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.text-headline-xl-mobile {
+  font-size: 30px;
+  line-height: 38px;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.text-headline-lg {
+  font-size: 26px;
+  line-height: 34px;
+  letter-spacing: 0.01em;
+  font-weight: 500;
+}
+
+.text-headline-md {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 500;
+}
+
+.text-title-lg {
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 600;
+}
+
+.text-body-lg {
+  font-size: 16px;
+  line-height: 26px;
+  font-weight: 400;
+}
+
+.text-body-md {
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 400;
+}
+
+.text-body-sm {
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 400;
+}
+
+.text-label-lg {
+  font-size: 13px;
+  line-height: 18px;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+}
+
+.text-label-md {
+  font-size: 11px;
+  line-height: 16px;
+  letter-spacing: 0.12em;
+  font-weight: 600;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+/* 3D Flip Card Styles */
+.perspective-800 {
+  perspective: 850px;
+}
+
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+.card-flip-inner {
+  transition: transform 0.85s cubic-bezier(0.34, 1.4, 0.64, 1), box-shadow 0.5s ease;
+}
+
+.card-flipped {
+  transform: rotateY(180deg);
+}
+
+@keyframes celestial-shimmer {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.15);
+  }
+}
+
+.shimmer-burst {
+  animation: celestial-shimmer 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes card-draw-float {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(-32px) scale(1.12) rotate(0deg);
+    opacity: 0.92;
+    box-shadow: 0 0 30px #ffe3ae;
+  }
+  100% {
+    transform: translateY(-16px) scale(1);
+    opacity: 1;
+  }
+}
+
+.card-draw-anim {
+  animation: card-draw-float 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes mysticSparkle {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: scale(0.9) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1) rotate(180deg);
+  }
+}
+
+.animate-sparkle {
+  animation: mysticSparkle 3s ease-in-out infinite;
+}
+
+@keyframes celestialGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 15px rgba(255, 227, 174, 0.25), inset 0 0 12px rgba(255, 227, 174, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(255, 227, 174, 0.6), inset 0 0 20px rgba(255, 227, 174, 0.4);
+  }
+}
+
+.animate-celestial-glow {
+  animation: celestialGlow 2.5s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-flip-inner,
+  .animate-sparkle,
+  .animate-celestial-glow,
+  .shimmer-burst,
+  .card-draw-anim {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}

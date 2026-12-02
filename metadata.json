@@ -1,0 +1,6 @@
+{
+  "name": "Tarot Arcana — Trải Bài Tarot 3 Lá",
+  "description": "Trải bài Tarot 3 lá huyền bí (Quá Khứ · Hiện Tại · Tương Lai) với hiệu ứng lật bài 3D, luận giải chuyên sâu theo chủ đề, AI Oracle và nhật ký trải bài.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
