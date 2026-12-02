@@ -11,6 +11,8 @@ OPENROUTER_FREE_MODELS = [
 ]
 DEFAULT_OPENAI_MODEL = "gpt-4o-mini"
 DEFAULT_GEMINI_MODEL = "gemini-2.5-flash"
+# These models reject any temperature other than the API default.
+TEMPERATURE_LOCKED_MODELS = ("gpt-6-luna",)
 
 Provider = Literal["openai", "gemini", "openrouter"]
 ChatMessage = dict[str, str]
@@ -80,6 +82,11 @@ def active_provider_label() -> str:
     return requested or "tự chọn"
 
 
+def model_locks_temperature(model: str) -> bool:
+    name = model.strip().lower()
+    return any(name == locked or name.startswith(f"{locked}-") for locked in TEMPERATURE_LOCKED_MODELS)
+
+
 async def _call_chat_completions(
     client: httpx.AsyncClient,
     *,
@@ -99,10 +106,13 @@ async def _call_chat_completions(
     }
 
     for model in models:
+        payload: dict = {"model": model, "messages": messages}
+        if not model_locks_temperature(model):
+            payload["temperature"] = temperature
         response = await client.post(
             endpoint,
             headers=headers,
-            json={"model": model, "messages": messages, "temperature": temperature},
+            json=payload,
         )
         try:
             data = response.json()
