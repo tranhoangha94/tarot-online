@@ -11,6 +11,11 @@ load_dotenv(Path(__file__).resolve().parents[1] / ".env")
 
 app = FastAPI(title="Tarot Arcana Oracle")
 
+
+@app.get("/health")
+def health() -> dict[str, bool]:
+    return {"ok": True}
+
 INTERPRET_PROMPT = """Bạn là bậc thầy Tarot Arcana tinh thông chiêm tinh học và tâm lý học chiều sâu. Luôn trả lời bằng tiếng Việt trang nhã, giàu chất thơ, sâu sắc, tôn trọng sự tự chủ của người hỏi và mang tính chữa lành.
 
 Chủ đề trải bài: {topic}
